@@ -13,28 +13,28 @@ const navLinks = [
 <header class="fixed top-3 z-50 flex w-full items-center justify-center px-4">
   <nav
     id="pill-nav"
-    class="flex items-center gap-1 rounded-full border border-slate-700/60 bg-slate-900/80 px-3 py-1.5 text-sm font-medium shadow-lg shadow-black/20 backdrop-blur-md sm:gap-2"
+    class="flex items-center gap-1 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-sm font-medium shadow-lg shadow-black/5 backdrop-blur-md dark:border-slate-700/60 dark:bg-slate-900/80 dark:shadow-black/20 sm:gap-2"
   >
     <!-- Nav links -->
     {navLinks.map(({ href, label }) => (
       <a
         href={href}
         data-nav-link
-        class="nav-link rounded-full px-3 py-1.5 text-slate-300 transition-colors duration-200 hover:bg-slate-800/60 hover:text-white"
+        class="nav-link rounded-full px-3 py-1.5 text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white"
       >
         {label}
       </a>
     ))}
 
     <!-- Divider -->
-    <span class="mx-1 h-4 w-px bg-slate-700/60"></span>
+    <span class="mx-1 h-4 w-px bg-slate-200 dark:bg-slate-700/60"></span>
 
     <!-- Theme toggle -->
     <div class="relative" id="theme-wrapper">
       <button
         id="theme-btn"
         aria-label="Cambiar tema"
-        class="flex items-center justify-center rounded-full p-1.5 text-slate-300 transition-colors duration-200 hover:bg-slate-800/60 hover:text-white"
+        class="flex items-center justify-center rounded-full p-1.5 text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white"
       >
         <!-- Icons: only one visible at a time via JS -->
         <span id="icon-light" class="hidden"><Sun size={16} strokeWidth={1.5} /></span>
@@ -46,7 +46,7 @@ const navLinks = [
       <div
         id="theme-menu"
         role="menu"
-        class="absolute right-0 top-full mt-2 hidden w-28 rounded-xl border border-slate-700/60 bg-slate-900/95 p-1 shadow-xl backdrop-blur-md"
+        class="absolute right-0 top-full mt-2 hidden w-28 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-xl backdrop-blur-md dark:border-slate-700/60 dark:bg-slate-900/95"
       >
         {[
           { value: 'light', label: 'Light',  Icon: Sun },
@@ -56,7 +56,7 @@ const navLinks = [
           <button
             data-theme={value}
             role="menuitem"
-            class="theme-option flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-slate-300 transition-colors hover:bg-slate-800/80 hover:text-white"
+            class="theme-option flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white"
           >
             <Icon size={12} strokeWidth={1.5} />
             {label}
@@ -73,20 +73,26 @@ const navLinks = [
 
   function applyTheme(theme: Theme) {
     const root = document.documentElement;
-    if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
+
     // Update icon
     const icons: Record<Theme, string> = { light: 'icon-light', dark: 'icon-dark', system: 'icon-system' };
     (['light', 'dark', 'system'] as Theme[]).forEach((t) => {
       document.getElementById(icons[t])?.classList.toggle('hidden', t !== theme);
     });
+
     // Mark active option
     document.querySelectorAll<HTMLButtonElement>('[data-theme]').forEach((btn) => {
-      btn.classList.toggle('text-white', btn.dataset.theme === theme);
-      btn.classList.toggle('bg-slate-800/60', btn.dataset.theme === theme);
+      const active = btn.dataset.theme === theme;
+      btn.classList.toggle('text-slate-900', active);
+      btn.classList.toggle('dark:text-white', active);
+      btn.classList.toggle('bg-slate-100', active);
+      btn.classList.toggle('dark:bg-slate-800/60', active);
     });
   }
 
@@ -135,9 +141,12 @@ const navLinks = [
         if (!entry.isIntersecting) return;
         navLinks.forEach((link) => {
           const active = link.getAttribute('href') === `#${entry.target.id}`;
-          link.classList.toggle('text-white', active);
-          link.classList.toggle('bg-slate-800/60', active);
-          link.classList.toggle('text-slate-300', !active);
+          link.classList.toggle('text-slate-900', active);
+          link.classList.toggle('dark:text-white', active);
+          link.classList.toggle('bg-slate-100', active);
+          link.classList.toggle('dark:bg-slate-800/60', active);
+          link.classList.toggle('text-slate-600', !active);
+          link.classList.toggle('dark:text-slate-300', !active);
         });
       });
     },
