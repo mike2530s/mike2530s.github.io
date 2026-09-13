@@ -11,7 +11,7 @@ interface Props {
 const {
   title = 'Miguel Ángel Díaz Rivera — Full Stack Developer',
   description = 'Portfolio de Miguel Ángel Díaz Rivera, Full Stack Developer especializado en TypeScript, arquitecturas web modernas y calidad de código.',
-  image = '/og-image.png',
+  image = '/favicon.svg',
   canonicalURL,
 } = Astro.props;
 
@@ -47,20 +47,35 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content="Miguel Ángel Díaz Rivera" />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#7c3aed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <!-- Preconnect / Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title} />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="relative min-h-screen bg-[#f8fafc] text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-zinc-100">
     <!-- Ambient light spotlight background -->

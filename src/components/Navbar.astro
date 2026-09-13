@@ -34,18 +34,22 @@ const navLinks = [
       <button
         id="theme-btn"
         aria-label="Cambiar tema"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="theme-menu"
         class="flex items-center justify-center rounded-full p-1.5 text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white"
       >
         <!-- Icons: only one visible at a time via JS -->
-        <span id="icon-light" class="hidden"><Sun size={16} strokeWidth={1.5} /></span>
-        <span id="icon-dark"  class="hidden"><Moon size={16} strokeWidth={1.5} /></span>
-        <span id="icon-system"><Monitor size={16} strokeWidth={1.5} /></span>
+        <span id="icon-light" class="hidden" aria-hidden="true"><Sun size={16} strokeWidth={1.5} /></span>
+        <span id="icon-dark"  class="hidden" aria-hidden="true"><Moon size={16} strokeWidth={1.5} /></span>
+        <span id="icon-system" aria-hidden="true"><Monitor size={16} strokeWidth={1.5} /></span>
       </button>
 
       <!-- Dropdown -->
       <div
         id="theme-menu"
         role="menu"
+        aria-label="Selector de tema"
         class="absolute right-0 top-full mt-2 hidden w-28 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-xl backdrop-blur-md dark:border-slate-700/60 dark:bg-slate-900/95"
       >
         {[
@@ -112,18 +116,41 @@ const navLinks = [
   const themeBtn = document.getElementById('theme-btn')!;
   const themeMenu = document.getElementById('theme-menu')!;
 
+  function setMenuOpen(open: boolean) {
+    themeMenu.classList.toggle('hidden', !open);
+    themeBtn.setAttribute('aria-expanded', String(open));
+  }
+
   themeBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    themeMenu.classList.toggle('hidden');
+    const willOpen = themeMenu.classList.contains('hidden');
+    setMenuOpen(willOpen);
   });
 
-  document.addEventListener('click', () => themeMenu.classList.add('hidden'));
+  document.addEventListener('click', () => setMenuOpen(false));
 
   themeMenu.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-theme]');
     if (!btn?.dataset.theme) return;
     setTheme(btn.dataset.theme as Theme);
-    themeMenu.classList.add('hidden');
+    setMenuOpen(false);
+    themeBtn.focus();
+  });
+
+  // Keyboard: Escape closes, Arrow navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !themeMenu.classList.contains('hidden')) {
+      setMenuOpen(false);
+      themeBtn.focus();
+    }
+  });
+
+  themeBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' && themeMenu.classList.contains('hidden')) {
+      e.preventDefault();
+      setMenuOpen(true);
+      (themeMenu.querySelector('[data-theme]') as HTMLElement)?.focus();
+    }
   });
 
   // React to OS preference changes when theme=system

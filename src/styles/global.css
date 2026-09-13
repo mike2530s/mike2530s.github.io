@@ -17,17 +17,29 @@ html {
   color: #fff;
 }
 
-/* Smooth scrollbar for dark theme */
+/* Scrollbar: light/dark aware */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
+  background: transparent;
+}
+:root::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+:root.dark::-webkit-scrollbar-track {
   background: #09090b;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3f3f46;
+  background: #cbd5e1;
   border-radius: 4px;
 }
+:root.dark::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
 ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+:root.dark::-webkit-scrollbar-thumb:hover {
   background: #52525b;
 }
