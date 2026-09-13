@@ -4,12 +4,29 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  canonicalURL?: string;
 }
 
 const {
   title = 'Miguel Ángel Díaz Rivera — Full Stack Developer',
   description = 'Portfolio de Miguel Ángel Díaz Rivera, Full Stack Developer especializado en TypeScript, arquitecturas web modernas y calidad de código.',
+  image = '/og-image.png',
+  canonicalURL,
 } = Astro.props;
+
+const canonical = canonicalURL ?? Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const ogImage = Astro.site ? new URL(image, Astro.site).toString() : image;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Miguel Ángel Díaz Rivera',
+  url: Astro.site?.toString() ?? 'https://mike2530s.github.io',
+  jobTitle: 'Full Stack Developer',
+  sameAs: ['https://github.com/mike2530s'],
+  knowsAbout: ['TypeScript', 'React', 'Astro', 'Node.js', 'GraphQL'],
+};
 ---
 
 <!doctype html>
