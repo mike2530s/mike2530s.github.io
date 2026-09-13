@@ -1,0 +1,67 @@
+---
+// TechStack.astro
+import { Code2, Server, Terminal, ShieldCheck } from '@lucide/astro';
+
+const categories = [
+  {
+    name: 'Frontend',
+    icon: Code2,
+    techs: [
+      'TypeScript', 'React', 'Svelte 5', 'Astro', 'Tailwind CSS',
+      'HTML5', 'CSS3', 'Leaflet',
+    ],
+  },
+  {
+    name: 'Backend',
+    icon: Server,
+    techs: [
+      'Node.js', 'GraphQL', 'Apollo Server', 'Supabase',
+      'MongoDB Atlas', 'JWT', 'REST APIs',
+    ],
+  },
+  {
+    name: 'DevOps / Tooling',
+    icon: Terminal,
+    techs: [
+      'Git', 'GitHub', 'GitHub Actions', 'Bun', 'npm', 'Vite',
+      'Linux', 'Docker (básico)',
+    ],
+  },
+  {
+    name: 'Testing & Calidad',
+    icon: ShieldCheck,
+    techs: [
+      'ESLint', 'Prettier', 'TypeScript strict mode', 'CI/CD pipelines',
+    ],
+  },
+];
+---
+
+<section id="skills" class="py-24 px-6">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12 text-center">
+      <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Stack Tecnológico</h2>
+      <p class="mt-3 text-zinc-400">Herramientas y tecnologías con las que trabajo.</p>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {categories.map(({ name, icon: Icon, techs }) => (
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+          <div class="mb-5 flex items-center gap-2.5">
+            <span class="text-violet-400">
+              <Icon size={18} />
+            </span>
+            <h3 class="font-semibold text-white text-sm">{name}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {techs.map((tech) => (
+              <span class="inline-flex items-center rounded-md border border-slate-700/60 bg-slate-800/60 px-2.5 py-1 text-xs text-slate-300">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
