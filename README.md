@@ -11,15 +11,15 @@ Portfolio personal construido con **Astro 7 + Tailwind CSS 4**, deploy en GitHub
 
 ## Scripts
 
-| Comando | Acción |
-| :------ | :----- |
-| `npm install` | Instala dependencias (Node >=22.12) |
-| `npm run dev` | Dev server `localhost:4321` |
-| `npm run build` | Build estático → `dist/` |
-| `npm run preview` | Preview build local |
-| `npm run check` | `astro check` (tipos) |
-| `npm run format` | Prettier write |
-| `npm run format:check` | Prettier check |
+| Comando                | Acción                              |
+| :--------------------- | :---------------------------------- |
+| `npm install`          | Instala dependencias (Node >=22.12) |
+| `npm run dev`          | Dev server `localhost:4321`         |
+| `npm run build`        | Build estático → `dist/`            |
+| `npm run preview`      | Preview build local                 |
+| `npm run check`        | `astro check` (tipos)               |
+| `npm run format`       | Prettier write                      |
+| `npm run format:check` | Prettier check                      |
 
 ## Estructura
 
@@ -57,6 +57,7 @@ githubUrl: "https://github.com/..."
 liveUrl: "https://..." # opcional
 highlights: ["...", "..."]
 ---
+
 Body markdown opcional
 ```
 
