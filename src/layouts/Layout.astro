@@ -15,6 +15,16 @@ const {
 <!doctype html>
 <html lang="es" class="dark scroll-smooth">
   <head>
+    <!-- Anti-FOUC: apply theme before first paint -->
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = stored === 'dark' || (!stored || stored === 'system') && prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+      })();
+    </script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
