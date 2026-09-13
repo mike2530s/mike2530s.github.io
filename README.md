@@ -1,43 +1,71 @@
-# Astro Starter Kit: Minimal
+# Miguel Díaz — Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
+Portfolio personal construido con **Astro 7 + Tailwind CSS 4**, deploy en GitHub Pages (https://mike2530s.github.io).
+
+## Stack
+
+- Astro 7, TypeScript strict
+- Tailwind CSS 4 (Vite plugin) + `@lucide/astro`
+- Content Collections (`src/content/projects/*.md`)
+- `@astrojs/sitemap` para SEO
+
+## Scripts
+
+| Comando | Acción |
+| :------ | :----- |
+| `npm install` | Instala dependencias (Node >=22.12) |
+| `npm run dev` | Dev server `localhost:4321` |
+| `npm run build` | Build estático → `dist/` |
+| `npm run preview` | Preview build local |
+| `npm run check` | `astro check` (tipos) |
+| `npm run format` | Prettier write |
+| `npm run format:check` | Prettier check |
+
+## Estructura
+
+```
+public/
+  favicon.svg, favicon.ico, robots.txt
+src/
+  components/  Hero, Navbar, ProjectCard, TechStack, Footer, IconGithub
+  content/projects/  *.md (schema validado con zod)
+  layouts/Layout.astro  SEO: canonical, OG, Twitter, JSON-LD, theme-color
+  pages/index.astro, 404.astro
+  styles/global.css
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## SEO / A11y
 
-## 🚀 Project Structure
+- `site: https://mike2530s.github.io` + sitemap
+- `robots.txt` + `sitemap-index.xml` auto-generado
+- OG/Twitter `summary_large_image`, canonical, JSON-LD Person
+- Theme toggle con `aria-expanded`, Escape + ArrowDown keyboard
 
-Inside of your Astro project, you'll see the following folders and files:
+## Agregar proyecto
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+Crear `src/content/projects/nuevo.md`:
+
+```md
+---
+title: "Nombre"
+tagline: "Descripción corta"
+role: "Rol"
+stack: ["Tech1", "Tech2"]
+featured: false
+order: 1
+githubUrl: "https://github.com/..."
+liveUrl: "https://..." # opcional
+highlights: ["...", "..."]
+---
+Body markdown opcional
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Orden se define por `order` (menor = primero).
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Deploy
 
-Any static assets, like images, can be placed in the `public/` directory.
+GitHub Pages sirve `dist/`. Build genera sitemap automático. Verificar `astro.config.mjs` → `site`.
 
-## 🧞 Commands
+## Licencia
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+MIT

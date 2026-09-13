@@ -15,7 +15,7 @@ const {
   canonicalURL,
 } = Astro.props;
 
-const canonical = canonicalURL ?? Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const canonical = canonicalURL ?? (Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined);
 const ogImage = Astro.site ? new URL(image, Astro.site).toString() : image;
 
 const jsonLd = {
@@ -75,7 +75,7 @@ const jsonLd = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="relative min-h-screen bg-[#f8fafc] text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-zinc-100">
     <!-- Ambient light spotlight background -->

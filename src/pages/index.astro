@@ -10,6 +10,7 @@ import IconGithub from '../components/IconGithub.astro';
 
 const allProjects = await getCollection('projects');
 const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
+
 ---
 
 <Layout>

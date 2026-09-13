@@ -40,9 +40,9 @@ const navLinks = [
         class="flex items-center justify-center rounded-full p-1.5 text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white"
       >
         <!-- Icons: only one visible at a time via JS -->
-        <span id="icon-light" class="hidden" aria-hidden="true"><Sun size={16} strokeWidth={1.5} /></span>
-        <span id="icon-dark"  class="hidden" aria-hidden="true"><Moon size={16} strokeWidth={1.5} /></span>
-        <span id="icon-system" aria-hidden="true"><Monitor size={16} strokeWidth={1.5} /></span>
+        <span id="icon-light" class="hidden" aria-hidden="true"><Sun size={16} stroke-width={1.5} /></span>
+        <span id="icon-dark"  class="hidden" aria-hidden="true"><Moon size={16} stroke-width={1.5} /></span>
+        <span id="icon-system" aria-hidden="true"><Monitor size={16} stroke-width={1.5} /></span>
       </button>
 
       <!-- Dropdown -->
@@ -62,7 +62,7 @@ const navLinks = [
             role="menuitem"
             class="theme-option flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white"
           >
-            <Icon size={12} strokeWidth={1.5} />
+            <Icon size={12} stroke-width={1.5} />
             {label}
           </button>
         ))}

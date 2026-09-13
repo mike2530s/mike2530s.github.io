@@ -16,8 +16,11 @@
       <img
         src="/me.webp"
         alt="Miguel Ángel Díaz Rivera"
+        loading="eager"
+        width="96"
+        height="96"
         class="absolute inset-0 h-20 w-20 rounded-full border-2 border-indigo-500/30 object-cover shadow-md shadow-indigo-500/10 sm:h-24 sm:w-24"
-        onerror="if (this.src.endsWith('/me.webp')) { this.src = '/avatar.jpg'; } else { this.style.display='none'; }"
+        onerror="if (this.getAttribute('src') === '/me.webp') { this.setAttribute('src','/avatar.jpg'); } else { this.style.display='none'; }"
       />
     </div>
 
