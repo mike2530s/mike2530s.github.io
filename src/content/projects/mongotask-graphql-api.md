@@ -1,17 +1,17 @@
 ---
 title: "Task Management GraphQL API"
-tagline: "API backend escalable basada en esquemas GraphQL con autenticación robusta"
+tagline: "API backend basada en esquemas GraphQL con autenticación JWT y persistencia NoSQL"
 role: "Backend Developer"
 stack: ["Node.js", "GraphQL", "Apollo Server", "MongoDB Atlas", "JWT", "Bcrypt"]
 featured: false
-order: 3
+order: 4
 githubUrl: "https://github.com/mike2530s/mongotask-graphql-api"
 highlights:
-  - "Diseño de resolvers y esquemas GraphQL fuertemente tipados"
-  - "Autenticación basada en tokens JWT y hashing seguro con bcryptjs"
-  - "Persistencia y modelado de datos en clúster de MongoDB Atlas"
+  - "Definición de esquemas GraphQL y resolvers fuertemente tipados para mutaciones y consultas"
+  - "Capa de seguridad con autenticación JWT y cifrado de credenciales mediante bcryptjs"
+  - "Modelado de datos en clúster NoSQL sobre MongoDB Atlas"
 ---
 
-API GraphQL construida sobre Apollo Server y Node.js para gestión de tareas multi-usuario. Implementa un sistema de autenticación completo con registro, login, emisión y verificación de JWT, y hashing de contraseñas con bcryptjs.
+API backend diseñada para ofrecer consultas eficientes con GraphQL y gestión segura de usuarios.
 
-Los esquemas GraphQL definen tipos tipados para usuarios, tareas y proyectos, con resolvers que encapsulan la lógica de negocio. La persistencia usa Mongoose como ODM sobre MongoDB Atlas, con índices optimizados para queries frecuentes.
+Implementa un sistema de autenticación completo con registro, login, emisión y verificación de JWT, y hashing de contraseñas con bcryptjs. Los esquemas GraphQL definen tipos tipados para usuarios, tareas y proyectos, con resolvers que encapsulan la lógica de negocio. La persistencia usa Mongoose como ODM sobre MongoDB Atlas, con índices optimizados para queries frecuentes.
