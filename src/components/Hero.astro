@@ -2,17 +2,25 @@
 // Hero.astro
 ---
 
-<section class="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pt-20">
-  <!-- Background grid -->
-  <div
-    class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#0000000a_1px,transparent_1px),linear-gradient(to_bottom,#0000000a_1px,transparent_1px)] bg-[size:48px_48px] dark:bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)]"
-  ></div>
-  <!-- Radial glow -->
-  <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(139,92,246,0.15),transparent)]"
-  ></div>
-
+<section class="relative flex min-h-screen items-center justify-center px-6 pt-20">
   <div class="relative z-10 mx-auto max-w-4xl text-center">
+    <!-- Profile Picture with fallback -->
+    <div class="relative mx-auto mb-6 h-20 w-20 sm:h-24 sm:w-24">
+      <!-- Fallback placeholder -->
+      <div
+        class="flex h-20 w-20 items-center justify-center rounded-full border-2 border-indigo-500/30 bg-indigo-500/10 text-xl font-bold text-indigo-600 shadow-md shadow-indigo-500/10 dark:text-indigo-300 sm:h-24 sm:w-24"
+      >
+        MD
+      </div>
+      <!-- Profile image (tries /me.webp, then /avatar.jpg via JS fallback) -->
+      <img
+        src="/me.webp"
+        alt="Miguel Ángel Díaz Rivera"
+        class="absolute inset-0 h-20 w-20 rounded-full border-2 border-indigo-500/30 object-cover shadow-md shadow-indigo-500/10 sm:h-24 sm:w-24"
+        onerror="if (this.src.endsWith('/me.webp')) { this.src = '/avatar.jpg'; } else { this.style.display='none'; }"
+      />
+    </div>
+
     <!-- Badge -->
     <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-sm text-violet-700 dark:text-violet-300">
       <span class="h-1.5 w-1.5 rounded-full bg-violet-600 dark:bg-violet-400 animate-pulse"></span>
@@ -36,7 +44,7 @@
       experiencia de usuario fluida con bases técnicas sólidas.
     </p>
 
-    <div class="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+    <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
       <a
         href="#proyectos"
         class="w-full sm:w-auto rounded-xl bg-violet-600 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition-all hover:bg-violet-500 hover:shadow-violet-500/40"
@@ -48,6 +56,19 @@
         class="w-full sm:w-auto rounded-xl border border-slate-300 dark:border-zinc-700 px-8 py-3.5 text-sm font-semibold text-slate-700 dark:text-zinc-300 transition-all hover:border-slate-400 dark:hover:border-zinc-500 hover:text-slate-900 dark:hover:text-white"
       >
         Contactar
+      </a>
+      <a
+        href="https://www.linkedin.com/in/miguel-diaz-rivera"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-100 px-5 py-3.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700/60 dark:bg-slate-900/50 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white sm:w-auto"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+          <rect width="4" height="12" x="2" y="9" />
+          <circle cx="4" cy="4" r="2" />
+        </svg>
+        LinkedIn
       </a>
     </div>
   </div>
