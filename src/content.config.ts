@@ -13,7 +13,7 @@ const projects = defineCollection({
     role: z.string(),
     stack: z.array(z.string()),
     featured: z.boolean().default(false),
-    githubUrl: z.string().url(),
+    githubUrl: z.string().url().optional(),
     liveUrl: z.string().url().optional(),
     highlights: z.array(z.string()),
     order: z.number(),

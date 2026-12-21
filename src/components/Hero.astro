@@ -4,23 +4,17 @@
 
 <section class="relative flex min-h-screen items-center justify-center px-6 pt-20">
   <div class="relative z-10 mx-auto max-w-4xl text-center">
-    <!-- Profile Picture with fallback -->
-    <div class="relative mx-auto mb-6 h-20 w-20 sm:h-24 sm:w-24">
-      <!-- Fallback placeholder -->
-      <div class="flex h-20 w-20 items-center justify-center rounded-full border-2 border-indigo-500/30 bg-indigo-500/10 text-xl font-bold text-indigo-600 shadow-md shadow-indigo-500/10 dark:text-indigo-300 sm:h-24 sm:w-24">
-        MD
-      </div>
-      <!-- Profile image (tries /me.webp, then /avatar.jpg via JS fallback) -->
+    <!-- Profile Picture -->
+    <div class="mx-auto mb-6 h-28 w-28 overflow-hidden rounded-full ring-4 ring-white shadow-md dark:ring-slate-800 md:h-32 md:w-32">
       <img
         src="/me.webp"
-        alt="Miguel Ángel Díaz Rivera"
+        alt="Miguel Angel Díaz Rivera"
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        width="96"
-        height="96"
-        class="absolute inset-0 h-20 w-20 rounded-full border-2 border-indigo-500/30 object-cover shadow-md shadow-indigo-500/10 sm:h-24 sm:w-24"
-        onerror="if (this.getAttribute('src') === '/me.webp') { this.setAttribute('src','/avatar.jpg'); } else { this.style.display='none'; }"
+        width="128"
+        height="128"
+        class="h-full w-full scale-105 rounded-full object-cover"
       />
     </div>
 
@@ -31,7 +25,7 @@
     </div>
 
     <h1 class="mb-4 text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-7xl">
-      Miguel Ángel
+      Miguel Angel
       <br />
       <span class="bg-gradient-to-r from-violet-600 to-cyan-600 dark:from-violet-400 dark:to-cyan-400 bg-clip-text text-transparent">
         Díaz Rivera
@@ -43,10 +37,11 @@
     </p>
 
     <p class="mx-auto mb-10 max-w-2xl text-base text-slate-600 dark:text-zinc-400 sm:text-lg leading-relaxed">
-      Estudiante de Ingeniería en Sistemas enfocado en{" "}
-      <strong class="text-slate-800 dark:text-zinc-200">TypeScript</strong>, arquitecturas web
-      modernas y calidad de código. Construyo productos que combinan experiencia de usuario fluida
-      con bases técnicas sólidas.
+      Egresado de Ingeniería en Sistemas que construye software multi-plataforma: web, mobile y
+      desktop. Me muevo entre{" "}
+      <strong class="text-slate-800 dark:text-zinc-200">TypeScript</strong> y{" "}
+      <strong class="text-slate-800 dark:text-zinc-200">.NET 8</strong>, con foco en arquitecturas
+      limpias, CI/CD real y experiencia de usuario fluida.
     </p>
 
     <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">

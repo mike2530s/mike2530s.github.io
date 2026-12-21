@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Users, ShieldCheck, Layers } from "@lucide/astro";
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Hero from "../components/Hero.astro";
@@ -10,6 +11,24 @@ import IconGithub from "../components/IconGithub.astro";
 
 const allProjects = await getCollection("projects");
 const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
+
+const aboutPillars = [
+  {
+    icon: Users,
+    title: "Liderazgo y coordinación",
+    text: "Experiencia como líder de equipo y líder de backend organizando tareas, definiendo arquitecturas de APIs y facilitando la comunicación entre integrantes para cumplir entregas a tiempo.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Cultura de calidad (QA y procesos)",
+    text: "Formación práctica como encargado de calidad en proyectos como Café Dragón, aplicando listas de inspección, control de defectos y pruebas para entregar software estable.",
+  },
+  {
+    icon: Layers,
+    title: "Visión Full Stack y adaptabilidad",
+    text: "Capacidad para moverme con soltura entre frontend, backend e infraestructura, aprendiendo tecnologías nuevas con rapidez y asumiendo nuevos retos cuando el proyecto lo exige.",
+  },
+];
 ---
 
 <Layout>
@@ -51,27 +70,28 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
 
     <!-- Sobre mí -->
     <section id="sobre-mi" class="py-24 px-6">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="mb-6 text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
-          Sobre mí
-        </h2>
-        <div class="space-y-4 text-slate-600 dark:text-zinc-400 leading-relaxed">
-          <p>
-            Soy <strong class="text-slate-900 dark:text-zinc-200">Miguel Ángel Díaz Rivera</strong>,
-            estudiante de Ingeniería en Sistemas con pasión por construir software de calidad. Me
-            especializo en el ecosistema de{" "}
-            <strong class="text-slate-900 dark:text-zinc-200">TypeScript</strong>y en arquitecturas
-            web modernas que equilibran rendimiento, mantenibilidad y experiencia de usuario.
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-12 text-center">
+          <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
+            Sobre mí
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Desarrollo software full stack combinando arquitecturas sólidas con experiencias de
+            usuario claras. Más allá del código, me involucro en todo el ciclo de vida del
+            producto: desde la planeación y el diseño técnico hasta el aseguramiento de calidad.
           </p>
-          <p>
-            Trabajo tanto en frontend como en backend, con experiencia en React, Svelte, Astro,
-            Node.js, GraphQL y bases de datos como Supabase y MongoDB. Me importa la calidad del
-            código: tipado estricto, principios SOLID y CI/CD son parte de mi flujo habitual.
-          </p>
-          <p>
-            Cuando no estoy programando, aprendo sobre sistemas distribuidos, arquitecturas de
-            software y contribuyo a proyectos open source.
-          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {aboutPillars.map(({ icon: Icon, title, text }) => (
+            <article class="rounded-2xl border border-slate-200 bg-white/80 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/60 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-violet-500/40">
+              <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-violet-500/20 bg-violet-500/10 text-violet-600 dark:text-violet-400">
+                <Icon size={20} stroke-width={1.75} aria-hidden="true" />
+              </div>
+              <h3 class="mb-2 text-base font-bold text-slate-900 dark:text-white">{title}</h3>
+              <p class="text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{text}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

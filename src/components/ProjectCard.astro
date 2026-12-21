@@ -7,7 +7,7 @@ interface Props {
   role: string;
   stack: string[];
   featured: boolean;
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
   highlights: string[];
   slug?: string;
@@ -78,16 +78,18 @@ const { title, tagline, role, stack, featured, githubUrl, liveUrl, highlights, s
         Ver detalle →
       </a>
     )}
-    <a
-      href={githubUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Ver ${title} en GitHub`}
-      class="flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 px-4 py-2 text-xs font-medium text-slate-700 dark:text-zinc-300 transition-all hover:border-slate-400 dark:hover:border-zinc-500 hover:text-slate-900 dark:hover:text-white"
-    >
-      <IconGithub size={14} class="h-3.5 w-3.5" />
-      GitHub
-    </a>
+    {githubUrl && (
+      <a
+        href={githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ver ${title} en GitHub`}
+        class="flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 px-4 py-2 text-xs font-medium text-slate-700 dark:text-zinc-300 transition-all hover:border-slate-400 dark:hover:border-zinc-500 hover:text-slate-900 dark:hover:text-white"
+      >
+        <IconGithub size={14} class="h-3.5 w-3.5" />
+        GitHub
+      </a>
+    )}
 
     {liveUrl && (
       <a

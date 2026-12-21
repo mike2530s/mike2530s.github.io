@@ -5,8 +5,8 @@ export async function GET(context) {
   const projects = await getCollection("projects");
   const sorted = projects.sort((a, b) => a.data.order - b.data.order);
   return rss({
-    title: "Miguel Ángel Díaz Rivera — Proyectos",
-    description: "Portfolio de Miguel Ángel Díaz Rivera, Full Stack Developer",
+    title: "Miguel Angel Díaz Rivera — Proyectos",
+    description: "Portfolio de Miguel Angel Díaz Rivera, Full Stack Developer",
     site: context.site,
     items: sorted.map((p) => ({
       title: p.data.title,

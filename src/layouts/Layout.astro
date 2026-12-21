@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = "Miguel Ángel Díaz Rivera — Full Stack Developer",
-  description = "Portfolio de Miguel Ángel Díaz Rivera, Full Stack Developer especializado en TypeScript, arquitecturas web modernas y calidad de código.",
+  title = "Miguel Angel Díaz Rivera — Full Stack Developer",
+  description = "Portfolio de Miguel Angel Díaz Rivera, Full Stack Developer especializado en TypeScript, arquitecturas web modernas y calidad de código.",
   image = "/og-image.png",
   canonicalURL,
 } = Astro.props;
@@ -23,7 +23,7 @@ const ogImage = Astro.site ? new URL(image, Astro.site).toString() : image;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Miguel Ángel Díaz Rivera",
+  name: "Miguel Angel Díaz Rivera",
   url: Astro.site?.toString() ?? "https://mike2530s.github.io",
   jobTitle: "Full Stack Developer",
   sameAs: ["https://github.com/mike2530s"],
@@ -46,7 +46,7 @@ const jsonLd = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="author" content="Miguel Ángel Díaz Rivera" />
+    <meta name="author" content="Miguel Angel Díaz Rivera" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#7c3aed" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />

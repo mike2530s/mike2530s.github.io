@@ -25,7 +25,7 @@
     <text x="20" y="25" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#c084fc">FULL STACK DEVELOPER</text>
 
     <!-- Title -->
-    <text x="0" y="120" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="800" fill="#ffffff">Miguel Ángel Díaz Rivera</text>
+    <text x="0" y="120" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="800" fill="#ffffff">Miguel Angel Díaz Rivera</text>
 
     <!-- Subtitle -->
     <text x="0" y="175" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="500" fill="#94a3b8">Ingeniería en Sistemas · TypeScript · React · Astro · Node.js</text>

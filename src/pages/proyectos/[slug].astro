@@ -26,7 +26,7 @@ const creativeWorkJsonLd = {
   "@type": "CreativeWork",
   name: project.data.title,
   description: project.data.tagline,
-  author: { "@type": "Person", name: "Miguel Ángel Díaz Rivera" },
+  author: { "@type": "Person", name: "Miguel Angel Díaz Rivera" },
   keywords: project.data.stack.join(", "),
   url: canonical,
 };
@@ -88,26 +88,30 @@ const breadcrumbJsonLd = {
         ))}
       </div>
 
-      <div class="mt-6 flex gap-3">
-        <a
-          href={project.data.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 dark:border-zinc-700 dark:text-zinc-300"
-        >
-          <IconGithub size={16} class="h-4 w-4" /> GitHub
-        </a>
-        {project.data.liveUrl && (
-          <a
-            href={project.data.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white"
-          >
-            Demo ↗
-          </a>
-        )}
-      </div>
+      {(project.data.githubUrl || project.data.liveUrl) && (
+        <div class="mt-6 flex gap-3">
+          {project.data.githubUrl && (
+            <a
+              href={project.data.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 dark:border-zinc-700 dark:text-zinc-300"
+            >
+              <IconGithub size={16} class="h-4 w-4" /> GitHub
+            </a>
+          )}
+          {project.data.liveUrl && (
+            <a
+              href={project.data.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white"
+            >
+              Demo ↗
+            </a>
+          )}
+        </div>
+      )}
 
       <ul class="mt-8 space-y-2">
         {project.data.highlights.map((h: string) => (
